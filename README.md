@@ -15,6 +15,10 @@
 │   ├── railway.toml        # Конфіг деплою для Railway
 │   └── requirements.txt
 ├── docker-compose.yml      # Локальний запуск на macOS / Linux / Windows
+├── docs/
+│   ├── benchmark.py        # Скрипт замірів (512px / 1024px / original + burst)
+│   └── report.md           # Звіт: схема, таблиця замірів і висновки
+├── ios-client/             # Swift / SwiftUI клієнт (iOS 17+ / macOS 14+)
 └── render.yaml             # Конфіг деплою для Render
 ```
 
