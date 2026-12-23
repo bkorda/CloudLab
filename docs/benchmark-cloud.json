@@ -1,0 +1,499 @@
+{
+  "url": "https://cloud-inference-lab-production.up.railway.app",
+  "image": "/Users/bkorda/Work/CloudeLab/backend/test.jpg",
+  "runs": 10,
+  "burst": 10,
+  "burst_wall_ms": 1359.1,
+  "summary": [
+    {
+      "size": "512px (384x512)",
+      "payload_bytes": 61046,
+      "upload_rtt_ms": 449.6,
+      "inference_ms": 71.4,
+      "total_ms": 74.9,
+      "p95_ms": 501.1,
+      "runs": 10,
+      "errors": 0
+    },
+    {
+      "size": "1024px (768x1024)",
+      "payload_bytes": 213324,
+      "upload_rtt_ms": 542.5,
+      "inference_ms": 87.3,
+      "total_ms": 95.9,
+      "p95_ms": 633.1,
+      "runs": 10,
+      "errors": 0
+    },
+    {
+      "size": "original (810x1080)",
+      "payload_bytes": 137638,
+      "upload_rtt_ms": 522.3,
+      "inference_ms": 76.0,
+      "total_ms": 84.1,
+      "p95_ms": 545.2,
+      "runs": 10,
+      "errors": 0
+    },
+    {
+      "size": "burst\u00d710 @ 1024 (768x1024)",
+      "payload_bytes": 213324,
+      "upload_rtt_ms": 931.0,
+      "inference_ms": 74.3,
+      "total_ms": 423.8,
+      "p95_ms": 1270.1,
+      "runs": 10,
+      "errors": 0
+    }
+  ],
+  "raw": {
+    "512px": [
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 425.7846249999999,
+        "decode_ms": 3.0,
+        "inference_ms": 59.0,
+        "total_ms": 62.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 412.4570839999999,
+        "decode_ms": 2.0,
+        "inference_ms": 66.0,
+        "total_ms": 68.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 396.85279100000014,
+        "decode_ms": 2.0,
+        "inference_ms": 70.0,
+        "total_ms": 73.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 507.89099999999985,
+        "decode_ms": 2.0,
+        "inference_ms": 111.0,
+        "total_ms": 114.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 492.80920900000024,
+        "decode_ms": 3.0,
+        "inference_ms": 85.0,
+        "total_ms": 91.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 446.4487080000001,
+        "decode_ms": 1.0,
+        "inference_ms": 64.0,
+        "total_ms": 68.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 466.4607919999999,
+        "decode_ms": 1.0,
+        "inference_ms": 63.0,
+        "total_ms": 68.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 475.59683400000006,
+        "decode_ms": 2.0,
+        "inference_ms": 69.0,
+        "total_ms": 71.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 463.7421660000003,
+        "decode_ms": 2.0,
+        "inference_ms": 60.0,
+        "total_ms": 65.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 61046,
+        "rtt_ms": 407.5482920000004,
+        "decode_ms": 1.0,
+        "inference_ms": 67.0,
+        "total_ms": 69.0,
+        "width": 384,
+        "height": 512,
+        "detections": 5
+      }
+    ],
+    "1024px": [
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 528.51975,
+        "decode_ms": 5.0,
+        "inference_ms": 69.0,
+        "total_ms": 74.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 511.4889170000003,
+        "decode_ms": 7.0,
+        "inference_ms": 73.0,
+        "total_ms": 81.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 544.3669999999994,
+        "decode_ms": 7.0,
+        "inference_ms": 94.0,
+        "total_ms": 102.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 522.3278750000002,
+        "decode_ms": 10.0,
+        "inference_ms": 84.0,
+        "total_ms": 96.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 517.176042,
+        "decode_ms": 8.0,
+        "inference_ms": 83.0,
+        "total_ms": 94.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 510.32345800000024,
+        "decode_ms": 7.0,
+        "inference_ms": 84.0,
+        "total_ms": 92.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 511.36404200000027,
+        "decode_ms": 9.0,
+        "inference_ms": 79.0,
+        "total_ms": 88.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 544.2332089999998,
+        "decode_ms": 8.0,
+        "inference_ms": 77.0,
+        "total_ms": 85.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 529.6612080000002,
+        "decode_ms": 7.0,
+        "inference_ms": 86.0,
+        "total_ms": 94.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 705.783083,
+        "decode_ms": 8.0,
+        "inference_ms": 144.0,
+        "total_ms": 153.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      }
+    ],
+    "original": [
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 537.2482919999992,
+        "decode_ms": 8.0,
+        "inference_ms": 73.0,
+        "total_ms": 82.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 535.5152919999995,
+        "decode_ms": 6.0,
+        "inference_ms": 74.0,
+        "total_ms": 81.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 512.9329580000003,
+        "decode_ms": 8.0,
+        "inference_ms": 79.0,
+        "total_ms": 88.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 533.5467910000009,
+        "decode_ms": 8.0,
+        "inference_ms": 78.0,
+        "total_ms": 87.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 503.4323340000011,
+        "decode_ms": 7.0,
+        "inference_ms": 74.0,
+        "total_ms": 82.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 499.3287080000002,
+        "decode_ms": 7.0,
+        "inference_ms": 50.0,
+        "total_ms": 57.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 500.95229100000086,
+        "decode_ms": 6.0,
+        "inference_ms": 74.0,
+        "total_ms": 80.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 541.8657919999994,
+        "decode_ms": 9.0,
+        "inference_ms": 85.0,
+        "total_ms": 95.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 509.8675420000003,
+        "decode_ms": 8.0,
+        "inference_ms": 75.0,
+        "total_ms": 84.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 137638,
+        "rtt_ms": 547.9547919999987,
+        "decode_ms": 5.0,
+        "inference_ms": 98.0,
+        "total_ms": 105.0,
+        "width": 810,
+        "height": 1080,
+        "detections": 5
+      }
+    ],
+    "burst": [
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 585.8579999999982,
+        "decode_ms": 18.0,
+        "inference_ms": 96.0,
+        "total_ms": 115.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 628.4330000000011,
+        "decode_ms": 7.0,
+        "inference_ms": 66.0,
+        "total_ms": 153.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 702.7435830000002,
+        "decode_ms": 6.0,
+        "inference_ms": 61.0,
+        "total_ms": 219.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 805.6200409999974,
+        "decode_ms": 6.0,
+        "inference_ms": 70.0,
+        "total_ms": 296.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 877.4700829999986,
+        "decode_ms": 14.0,
+        "inference_ms": 85.0,
+        "total_ms": 375.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 998.5065000000013,
+        "decode_ms": 6.0,
+        "inference_ms": 93.0,
+        "total_ms": 474.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 1059.4773330000003,
+        "decode_ms": 6.0,
+        "inference_ms": 61.0,
+        "total_ms": 542.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 1125.725832999997,
+        "decode_ms": 6.0,
+        "inference_ms": 57.0,
+        "total_ms": 605.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 1192.062,
+        "decode_ms": 6.0,
+        "inference_ms": 88.0,
+        "total_ms": 698.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      },
+      {
+        "status": 200,
+        "payload_bytes": 213324,
+        "rtt_ms": 1333.8642919999977,
+        "decode_ms": 6.0,
+        "inference_ms": 66.0,
+        "total_ms": 761.0,
+        "width": 768,
+        "height": 1024,
+        "detections": 5
+      }
+    ]
+  }
+}
