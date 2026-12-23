@@ -50,50 +50,31 @@ struct InferenceResult: Sendable {
 enum ResizePreset: String, CaseIterable, Identifiable, Sendable {
     case px512 = "512"
     case px1024 = "1024"
-    case original = "original"
+    case original
 
     var id: String { rawValue }
 
     var label: String {
-        switch self {
-        case .px512: return "512px"
-        case .px1024: return "1024px"
-        case .original: return "Original"
-        }
+        maxPixelSize.map { "\($0)px" } ?? "Original"
     }
 
     var maxPixelSize: Int? {
         switch self {
-        case .px512: return 512
-        case .px1024: return 1024
-        case .original: return nil
+        case .px512: 512
+        case .px1024: 1024
+        case .original: nil
         }
     }
 }
 
 enum ImageOutputFormat: String, CaseIterable, Identifiable, Sendable {
-    case jpeg = "jpeg"
-    case png = "png"
+    case jpeg
+    case png
 
     var id: String { rawValue }
-
-    var label: String {
-        switch self {
-        case .jpeg: return "JPEG"
-        case .png: return "PNG"
-        }
-    }
-
-    var contentType: String {
-        switch self {
-        case .jpeg: return "image/jpeg"
-        case .png: return "image/png"
-        }
-    }
-
-    var fileExtension: String {
-        rawValue
-    }
+    var label: String { rawValue.uppercased() }
+    var contentType: String { "image/\(rawValue)" }
+    var fileExtension: String { rawValue }
 }
 
 struct SourceImageInfo: Sendable {
@@ -101,5 +82,4 @@ struct SourceImageInfo: Sendable {
     let height: Int
     let byteCount: Int
     let formatName: String
-    let exifOrientation: Int?
 }

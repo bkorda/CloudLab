@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Tuple
 
 import numpy as np
 import onnxruntime as ort
@@ -25,7 +24,7 @@ COCO_CLASSES: tuple[str, ...] = (
 
 def _letterbox(
     image: Image.Image, target_size: int
-) -> Tuple[np.ndarray, float, float, float]:
+) -> tuple[np.ndarray, float, float, float]:
     """Resize RGB PIL image with aspect ratio preserved and gray padding."""
     orig_w, orig_h = image.size
     scale = min(target_size / orig_w, target_size / orig_h)
@@ -39,7 +38,7 @@ def _letterbox(
     canvas.paste(resized, (pad_x, pad_y))
 
     arr = np.asarray(canvas, dtype=np.float32) / 255.0
-    tensor = np.transpose(arr, (2, 0, 1))[np.newaxis, ...]  # (1, 3, H, W)
+    tensor = np.transpose(arr, (2, 0, 1))[np.newaxis, ...]
     return np.ascontiguousarray(tensor), scale, float(pad_x), float(pad_y)
 
 
@@ -48,10 +47,7 @@ def _nms(boxes: np.ndarray, scores: np.ndarray, iou_threshold: float) -> list[in
     if len(boxes) == 0:
         return []
 
-    x1 = boxes[:, 0]
-    y1 = boxes[:, 1]
-    x2 = boxes[:, 2]
-    y2 = boxes[:, 3]
+    x1, y1, x2, y2 = boxes.T
     areas = np.maximum(0.0, x2 - x1) * np.maximum(0.0, y2 - y1)
     order = scores.argsort()[::-1]
 
@@ -59,22 +55,16 @@ def _nms(boxes: np.ndarray, scores: np.ndarray, iou_threshold: float) -> list[in
     while order.size > 0:
         i = int(order[0])
         keep.append(i)
-        if order.size == 1:
+        rest = order[1:]
+        if rest.size == 0:
             break
 
-        xx1 = np.maximum(x1[i], x1[order[1:]])
-        yy1 = np.maximum(y1[i], y1[order[1:]])
-        xx2 = np.minimum(x2[i], x2[order[1:]])
-        yy2 = np.minimum(y2[i], y2[order[1:]])
-
-        inter_w = np.maximum(0.0, xx2 - xx1)
-        inter_h = np.maximum(0.0, yy2 - yy1)
+        inter_w = np.maximum(0.0, np.minimum(x2[i], x2[rest]) - np.maximum(x1[i], x1[rest]))
+        inter_h = np.maximum(0.0, np.minimum(y2[i], y2[rest]) - np.maximum(y1[i], y1[rest]))
         inter = inter_w * inter_h
-
-        denom = areas[i] + areas[order[1:]] - inter
+        denom = areas[i] + areas[rest] - inter
         iou = np.where(denom > 0.0, inter / denom, 0.0)
-        remaining = np.where(iou <= iou_threshold)[0]
-        order = order[remaining + 1]
+        order = rest[iou <= iou_threshold]
 
     return keep
 
@@ -113,69 +103,61 @@ class Yolov8OnnxDetector:
     def predict(self, image: Image.Image) -> list[dict]:
         orig_w, orig_h = image.size
         tensor, scale, pad_x, pad_y = _letterbox(image, self.input_size)
+        raw = self.session.run(None, {self.input_name: tensor})[0]
+        return self._postprocess(raw, orig_w, orig_h, scale, pad_x, pad_y)
 
-        outputs = self.session.run(None, {self.input_name: tensor})
-        raw = outputs[0]
-
-        if raw.ndim == 3:
-            raw = raw[0]
-        # Standard YOLOv8 export is (84, 8400) -> transpose to (8400, 84)
-        if raw.shape[0] < raw.shape[1]:
-            raw = raw.T
-
-        if raw.shape[1] < 5:
+    def _postprocess(
+        self,
+        raw: np.ndarray,
+        orig_w: int,
+        orig_h: int,
+        scale: float,
+        pad_x: float,
+        pad_y: float,
+    ) -> list[dict]:
+        preds = raw[0] if raw.ndim == 3 else raw
+        if preds.shape[0] < preds.shape[1]:
+            preds = preds.T  # (84, 8400) -> (8400, 84)
+        if preds.shape[1] < 5:
             return []
 
-        boxes_xywh = raw[:, :4]
-        class_scores = raw[:, 4:]
-
+        class_scores = preds[:, 4:]
         class_ids = np.argmax(class_scores, axis=1)
-        confidences = class_scores[np.arange(class_scores.shape[0]), class_ids]
+        confidences = class_scores[np.arange(len(class_scores)), class_ids]
 
         mask = confidences >= self.conf_threshold
         if not np.any(mask):
             return []
 
-        boxes_xywh = boxes_xywh[mask]
+        cx, cy, w, h = preds[mask, :4].T
         confidences = confidences[mask]
         class_ids = class_ids[mask]
 
-        cx = boxes_xywh[:, 0]
-        cy = boxes_xywh[:, 1]
-        w = boxes_xywh[:, 2]
-        h = boxes_xywh[:, 3]
-
-        x1 = (cx - w / 2.0 - pad_x) / scale
-        y1 = (cy - h / 2.0 - pad_y) / scale
-        x2 = (cx + w / 2.0 - pad_x) / scale
-        y2 = (cy + h / 2.0 - pad_y) / scale
-
-        x1 = np.clip(x1, 0.0, float(orig_w))
-        y1 = np.clip(y1, 0.0, float(orig_h))
-        x2 = np.clip(x2, 0.0, float(orig_w))
-        y2 = np.clip(y2, 0.0, float(orig_h))
-
-        boxes = np.stack([x1, y1, x2, y2], axis=1)
+        boxes = np.stack(
+            [
+                np.clip((cx - w / 2.0 - pad_x) / scale, 0.0, float(orig_w)),
+                np.clip((cy - h / 2.0 - pad_y) / scale, 0.0, float(orig_h)),
+                np.clip((cx + w / 2.0 - pad_x) / scale, 0.0, float(orig_w)),
+                np.clip((cy + h / 2.0 - pad_y) / scale, 0.0, float(orig_h)),
+            ],
+            axis=1,
+        )
 
         # Class-aware NMS via coordinate offset trick
-        max_dim = max(orig_w, orig_h, 1) * 2.0
-        offsets = (class_ids.astype(np.float32) * max_dim)[:, np.newaxis]
-        kept_indices = _nms(boxes + offsets, confidences, self.iou_threshold)
-        kept_indices = kept_indices[: self.max_detections]
+        offsets = (class_ids.astype(np.float32) * max(orig_w, orig_h, 1) * 2.0)[:, None]
+        kept = _nms(boxes + offsets, confidences, self.iou_threshold)[: self.max_detections]
 
         detections: list[dict] = []
-        for idx in kept_indices:
-            cid = int(class_ids[idx])
-            label = COCO_CLASSES[cid] if cid < len(COCO_CLASSES) else f"class_{cid}"
+        for idx in kept:
             bx1, by1, bx2, by2 = boxes[idx]
             if bx2 <= bx1 or by2 <= by1:
                 continue
+            cid = int(class_ids[idx])
             detections.append(
                 {
-                    "label": label,
+                    "label": COCO_CLASSES[cid] if cid < len(COCO_CLASSES) else f"class_{cid}",
                     "confidence": round(float(confidences[idx]), 4),
                     "bbox": [int(round(bx1)), int(round(by1)), int(round(bx2)), int(round(by2))],
                 }
             )
-
         return detections
