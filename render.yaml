@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cloud-inference-lab
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: MODEL_VERSION
+        value: yolov8n-onnx-v1
+      - key: MAX_FILE_SIZE_MB
+        value: "10"
+      - key: MAX_WORKERS
+        value: "1"
+      - key: CONF_THRESHOLD
+        value: "0.25"
+      - key: IOU_THRESHOLD
+        value: "0.45"

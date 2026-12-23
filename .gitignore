@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Xcode / Swift
+ios-client/**/DerivedData/
+ios-client/**/*.xcodeproj/xcuserdata/
+ios-client/.build/
+
+# Temporary test outputs
+*.pt

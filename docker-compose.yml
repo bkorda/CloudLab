@@ -1,0 +1,14 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: cloud-inference-backend:latest
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_VERSION: yolov8n-onnx-v1
+      MAX_FILE_SIZE_MB: "10"
+      CONF_THRESHOLD: "0.25"
+      IOU_THRESHOLD: "0.45"
+    restart: unless-stopped
